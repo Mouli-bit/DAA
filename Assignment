@@ -1,0 +1,50 @@
+import java.util.*;
+
+public class Solution {
+
+    public static long maximumSum(long[] a, long m) {
+        TreeSet<Long> set = new TreeSet<>();
+        long prefix = 0;
+        long maxSum = 0;
+
+        for (int i = 0; i < a.length; i++) {
+            // Calculate prefix sum modulo m
+            prefix = (prefix + a[i] % m) % m;
+
+            // Update max with current prefix
+            maxSum = Math.max(maxSum, prefix);
+
+            // Find smallest element greater than prefix
+            Long next = set.higher(prefix);
+
+            if (next != null) {
+                maxSum = Math.max(maxSum, (prefix - next + m) % m);
+            }
+
+            // Add current prefix to set
+            set.add(prefix);
+        }
+
+        return maxSum;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int q = sc.nextInt(); // number of queries
+
+        while (q-- > 0) {
+            int n = sc.nextInt();
+            long m = sc.nextLong();
+
+            long[] a = new long[n];
+            for (int i = 0; i < n; i++) {
+                a[i] = sc.nextLong();
+            }
+
+            System.out.println(maximumSum(a, m));
+        }
+
+        sc.close();
+    }
+}
